@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pretentious</title>
+<meta name="claude:search" content="Pretentious is a satirical writing app. You type ordinary sentences and each word is swapped, as you go, for a much longer synonym that fits its part of speech and meaning. Your text hangs in a gilt frame on a crimson gallery wall beside a museum placard that counts the letters added. A pretentious thesaurus, grandiloquent text editor and joke word processor.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=Instrument+Sans:wght@400;600&family=Libre+Caslon+Text:ital@0;1&display=swap">
+<style>
+:root{color-scheme:light dark;--wall:light-dark(#84172c,#3a0b17);--glow:light-dark(#a8233d,#5a1526);--shade:light-dark(#5d0d1d,#22060d);--onwall:#fff3ee;
+--canvas:light-dark(#fefdfb,#1d1a1e);--ink:light-dark(#1b1418,#f3ecee);--soft:light-dark(#6a5a60,#b9a9af);--line:light-dark(#d9d0d3,#4a4148);--wet:light-dark(#f3d57a,#7d5c12);--rule:light-dark(#b98a2e,#c79b45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;color:var(--onwall);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;background:radial-gradient(ellipse 75% 620px at 42% 200px,var(--glow),transparent) var(--wall);overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(16px,4vw) 48px;display:grid;gap:clamp(20px,3vw,36px) clamp(24px,4vw,52px);grid-template-columns:minmax(0,1fr)}
+h1{font:600 clamp(40px,6vw,52px)/1.05 "Bodoni Moda","Bodoni 72",Didot,serif;margin:0 0 6px}
+header p{margin:0;max-width:62ch}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--wet);outline-offset:2px}
+
+.bar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:18px}
+fieldset{border:0;margin:0;padding:0;display:flex;background:var(--shade);border-radius:6px}
+legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+fieldset label{position:relative;cursor:pointer}
+fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+fieldset span{display:grid;place-items:center;min-height:44px;padding:0 14px;border-radius:6px}
+fieldset input:checked+span{background:var(--onwall);color:#5d0d1d;font-weight:600}
+fieldset input:focus-visible+span{outline:3px solid #f3d57a;outline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:4px 18px}
+.acts button{background:none;border:0;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.acts button:hover{text-decoration-thickness:2px}
+
+/* The frame: nested borders in four tones, lit from the upper left, so the corners mitre themselves. */
+.frame{border:clamp(8px,1.4vw,14px) solid;border-color:#f0d58a #a87722 #8a5d17 #d9b356;box-shadow:0 0 0 1px #6d4a12,14px 22px 0 -4px color-mix(in srgb,var(--shade) 70%,transparent)}
+.frame>div{border:clamp(8px,1.6vw,18px) solid;border-color:#b98a2e #e2bf66 #f0d58a #9a6d1d}
+.frame>div>div{border:5px solid;border-color:#7a5315 #cfa548 #e8c974 #8d6420}
+#canvas{position:relative;background:var(--canvas);color:var(--ink);box-shadow:inset 5px 6px 0 light-dark(#e9e3df,#0f0d10)}
+#text,#under,#plain{display:block;width:100%;margin:0;border:0;padding:clamp(24px,5vw,56px) clamp(18px,5vw,60px);font:400 clamp(18px,2.1vw,21px)/1.75 "Libre Caslon Text","Big Caslon",Georgia,serif;letter-spacing:0;white-space:pre-wrap;overflow-wrap:break-word;text-align:left;tab-size:4}
+#under,#plain{min-height:clamp(320px,52vh,560px)}
+#under{color:transparent;user-select:none;pointer-events:none}
+#text{position:absolute;inset:0;height:100%;resize:none;overflow:hidden;background:none;color:var(--ink);caret-color:light-dark(#84172c,#f3d57a);outline:0;border-radius:0}
+#text::placeholder{color:var(--soft);font-style:italic;opacity:1}
+#canvas:focus-within{outline:3px solid var(--wet);outline-offset:-3px}
+mark{color:transparent;background:none;box-shadow:inset 0 -1px 0 var(--rule);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.fresh{animation:dry 1.4s ease-out both}
+mark.open{background:var(--wet)}
+@keyframes dry{0%,25%{background:var(--wet)}100%{background:transparent}}
+@media(prefers-reduced-motion:reduce){mark.fresh{animation:none}}
+[hidden]{display:none!important}
+
+#pop{position:absolute;z-index:5;width:min(330px,calc(100% - 16px));background:var(--canvas);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:6px;box-shadow:6px 8px 0 light-dark(#0002,#0008)}
+#pop p{margin:6px 10px;color:var(--soft);font-size:14px}
+#pop button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:4px;min-height:44px;padding:8px 10px;font:17px/1.35 "Libre Caslon Text",Georgia,serif}
+#pop button:hover,#pop button:focus-visible{background:light-dark(#f6e9ec,#3a2229)}
+#pop button.keep{font:15px/1.35 "Instrument Sans",system-ui,sans-serif;border-top:1px solid var(--line);border-radius:0 0 4px 4px;margin-top:4px}
+
+aside{background:light-dark(#fffefd,#2a2529);color:var(--ink);padding:22px 22px 14px;box-shadow:6px 8px 0 color-mix(in srgb,var(--shade) 70%,transparent);align-self:start}
+aside h2{font:italic 400 20px/1.3 "Libre Caslon Text",Georgia,serif;margin:0;overflow-wrap:anywhere}
+aside h2+p{margin:4px 0 16px;color:var(--soft);font-size:14px}
+dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+dt{color:var(--soft);font-size:14px;line-height:1.3}
+dd{margin:0 0 2px;font:600 32px/1.1 "Bodoni Moda","Bodoni 72",Didot,serif;font-variant-numeric:lining-nums}
+dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+h3{font-size:14px;margin:18px 0 2px;font-weight:600}
+ul{list-style:none;margin:0;padding:0}
+li button{display:block;width:100%;min-height:44px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;font-size:15px;line-height:1.35}
+li s{color:var(--soft)}li button:hover b{text-decoration:underline}li b{font-weight:600}
+#say{min-height:24px;margin:14px 0 0;font-size:15px}
+@media(min-width:920px){main{grid-template-columns:minmax(0,1fr) 280px}header{grid-column:1/-1}dl{grid-template-columns:1fr 1fr}dl div:first-child{grid-column:1/-1}dl div:first-child dd{font-size:48px}}
+@media(max-width:420px){fieldset{width:100%}fieldset label{flex:1 1 auto}fieldset span{padding:0 8px;font-size:15px}dd{font-size:26px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Pretentious</h1>
+    <p>Type an ordinary sentence. A moment after each word, a longer one takes its place. Click any underlined word to change it or put yours back.</p>
+    <div class="bar">
+      <fieldset id="levels"><legend>How pretentious</legend>
+        <label><input type="radio" name="level" id="level-0" value="0"><span>Well read</span></label>
+        <label><input type="radio" name="level" id="level-1" value="1" checked><span>Insufferable</span></label>
+        <label><input type="radio" name="level" id="level-2" value="2"><span>Tenured</span></label>
+      </fieldset>
+      <div class="acts">
+        <button id="copy" type="button">Copy</button>
+        <button id="meant" type="button" aria-pressed="false">Show what I meant</button>
+        <button id="clear" type="button">Clear</button>
+      </div>
+    </div>
+  </header>
+  <section aria-label="Your writing">
+    <div class="frame"><div><div><div id="canvas">
+      <div id="under" aria-hidden="true"></div>
+      <textarea id="text" aria-label="Your writing" placeholder="Say something simple." spellcheck="false" autocomplete="off" autocapitalize="sentences"></textarea>
+      <div id="plain" tabindex="0" hidden></div>
+      <div id="pop" role="dialog" aria-label="Change this word" hidden></div>
+    </div></div></div></div>
+    <p id="say" role="status"></p>
+  </section>
+  <aside aria-label="About this work">
+    <h2 id="name">Untitled</h2>
+    <p id="medium">Mixed vocabulary on screen</p>
+    <dl>
+      <div><dt>letters added, to no benefit</dt><dd id="n-letters">0</dd></div>
+      <div><dt>words improved</dt><dd id="n-words">0</dd></div>
+      <div><dt>average word length</dt><dd id="n-avg">0</dd></div>
+    </dl>
+    <h3 id="recent-h">Recent acquisitions</h3>
+    <ul id="recent"></ul>
+  </aside>
+</main>
+<script src="lexicon.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
